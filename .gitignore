@@ -1,0 +1,187 @@
+# ============================================================
+# LLM Archive .gitignore
+# Purpose:
+#   Keep source code public, keep personal data / API keys /
+#   generated indexes / local environment files private.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. Secrets / API keys
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Streamlit secrets, if used
+.streamlit/secrets.toml
+
+
+# ------------------------------------------------------------
+# 2. Raw exported conversations and private user data
+# ------------------------------------------------------------
+conversations.json
+conversation.json
+*.conversations.json
+
+# Raw or copied exports
+exports/
+raw_exports/
+data/
+private_data/
+
+
+# ------------------------------------------------------------
+# 3. Generated archive outputs
+# These are produced after building the archive.
+# They may contain private conversation content.
+# ------------------------------------------------------------
+summaries.json
+conversation_texts.jsonl
+embeddings.npz
+directory.json
+directory.md
+lexical_index.joblib
+
+token_report.json
+token_report.md
+
+handoff_packs/
+packs/
+
+
+# ------------------------------------------------------------
+# 4. Runtime logs / temporary files
+# ------------------------------------------------------------
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Streamlit runtime cache
+.streamlit/cache/
+.cache/
+
+
+# ------------------------------------------------------------
+# 5. Local machine-specific launch scripts
+#
+# Rule:
+#   - Public template launchers can be committed.
+#   - Personal launchers containing your real Anaconda path should NOT be committed.
+#
+# Recommended naming:
+#   Commit:
+#     run_gui.bat
+#     run_gui_conda.example.bat
+#     run_gui_conda_example.bat
+#
+#   Do NOT commit:
+#     run_gui_conda.bat
+#     run_gui_conda.local.bat
+#     run_gui_local.bat
+#     any *.local.bat
+# ------------------------------------------------------------
+
+# Personal/local launchers
+run_gui_conda.bat
+run_gui_conda.local.bat
+run_gui_local.bat
+*.local.bat
+
+# Explicitly allow public templates
+!run_gui.bat
+!run_gui_conda.example.bat
+!run_gui_conda_example.bat
+
+
+# ------------------------------------------------------------
+# 6. Python cache / build artifacts
+# ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+
+# ------------------------------------------------------------
+# 7. Virtual environments
+# ------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Conda local environment folder, if created inside project
+conda_env/
+.conda/
+
+
+# ------------------------------------------------------------
+# 8. Jupyter / notebooks
+# ------------------------------------------------------------
+.ipynb_checkpoints/
+
+
+# ------------------------------------------------------------
+# 9. IDE / editor files
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ------------------------------------------------------------
+# 10. OS-specific files
+# ------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+$RECYCLE.BIN/
+
+
+# ------------------------------------------------------------
+# 11. Optional large local assets
+# ------------------------------------------------------------
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Keep README and source files tracked.
+# Do not ignore:
+#   README.md
+#   requirements.txt
+#   config.py
+#   archive_core.py
+#   0_setup.py
+#   1_parse.py
+#   2_embed.py
+#   3_cluster.py
+#   4_search.py
+#   5_pack.py
+#   5_app.py
+#   estimate_tokens.py
+#   .streamlit/config.toml
